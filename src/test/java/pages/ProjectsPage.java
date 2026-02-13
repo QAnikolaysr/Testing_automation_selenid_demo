@@ -13,14 +13,14 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class ProjectsPage {
     private String byText;
-    final SelenideElement pageTitle = $(byText("Create new project")) ;
+    final SelenideElement pageTitle = $(byText("Create new project"));
     final SelenideElement pageTitleBtn = $x("//*[text()='Create new project']//..//..");
-    final ElementsCollection projects = $$x("//tr//a") ;
+    final ElementsCollection projects = $$x("//tr//a");
 
 
     public void  pageOpen(){
         pageTitle.should(exist).shouldBe(Condition.visible, Duration.ofSeconds(10));
-        //pageTitle.shouldHave(text("Create new project"));
+        pageTitle.shouldHave(text("Create new project"));
 
     }
 
@@ -30,10 +30,10 @@ public class ProjectsPage {
     public void  checkProjectExist(){
         projects.findBy(text("Sharelane")).shouldBe(visible, Duration.ofSeconds(2));
         projects.findBy(matchText("SB([1-9][0-9][0-9])"));
+
         projects.shouldHave(CollectionCondition.sizeGreaterThan(4));
 
-        pageTitleBtn.getWrappedElement().sendKeys();
+        pageTitleBtn.getWrappedElement().sendKeys("Sharelane");
         pageTitleBtn.parent();
     }
-
 }

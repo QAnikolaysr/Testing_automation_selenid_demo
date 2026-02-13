@@ -1,5 +1,6 @@
 package pages;
 
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Selenide.*;
@@ -10,7 +11,7 @@ public class LoginPage {
     final SelenideElement loginBtn = $x("//*[text()='Sign in']");
 
     public void openPage(){
-        open("login");
+        Selenide.open("login");
     }
 
     public void login() {

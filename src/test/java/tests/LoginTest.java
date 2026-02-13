@@ -4,7 +4,7 @@ import org.testng.annotations.Test;
 
 public class LoginTest extends BaseTest {
     @Test
-    public void checkPageOpen(){
+    public void checkPAgeOpen(){
         loginPage.openPage();
         loginPage.login();
         projectsPage.pageOpen();
